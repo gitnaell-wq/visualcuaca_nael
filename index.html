@@ -1,0 +1,146 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather & Air Quality Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+    <header class="header">
+        <div class="container">
+            <h1>Weather Dashboard</h1>
+            <p>Informasi Cuaca dan Kualitas Udara Secara Real-Time</p>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <section class="search-section">
+            <h2>Cari Informasi Kota</h2>
+            <form id="searchForm">
+                <input
+                    type="text"
+                    id="cityInput"
+                    placeholder="Masukkan nama kota..."
+                    required
+                >
+                <button type="submit" id="searchBtn">Cari</button>
+            </form>
+            <p id="message"></p>
+        </section>
+
+        <div id="loading" class="loading" hidden>
+            <div class="spinner"></div>
+            <p>Sedang mengambil data...</p>
+        </div>
+
+        <section id="dashboard" hidden>
+
+            <div class="location-info">
+                <h2 id="cityName">Nama Kota</h2>
+                <p id="countryName"></p>
+                <p id="updatedTime"></p>
+            </div>
+
+            <h2 class="section-title">Informasi Cuaca</h2>
+
+            <div class="weather-card">
+                <div class="weather-main">
+                    <div>
+                        <p id="weatherIcon" class="weather-icon">☀️</p>
+                        <h3 id="weatherCondition">Cerah</h3>
+                    </div>
+                    <div>
+                        <p class="temperature" id="temperature">--°C</p>
+                        <p>Suhu saat ini</p>
+                    </div>
+                </div>
+
+                <div class="weather-details">
+                    <div class="detail-box">
+                        <span>💧</span>
+                        <p>Kelembapan</p>
+                        <h3 id="humidity">--%</h3>
+                    </div>
+                    <div class="detail-box">
+                        <span>💨</span>
+                        <p>Kecepatan Angin</p>
+                        <h3 id="windSpeed">-- km/jam</h3>
+                    </div>
+                    <div class="detail-box">
+                        <span>🌡️</span>
+                        <p>Kode Cuaca</p>
+                        <h3 id="weatherCode">--</h3>
+                    </div>
+                </div>
+            </div>
+
+            <h2 class="section-title">Informasi Kualitas Udara</h2>
+
+            <div class="air-card">
+                <div class="aqi-info">
+                    <p>Air Quality Index (US AQI)</p>
+                    <h2 id="aqi">--</h2>
+                    <span id="airLevel">Menunggu data...</span>
+                    <p id="airDescription"></p>
+                </div>
+
+                <div class="pollutant-grid">
+                    <div class="pollutant">
+                        <p>PM2.5</p>
+                        <h3 id="pm25">--</h3>
+                        <small>µg/m³</small>
+                    </div>
+                    <div class="pollutant">
+                        <p>PM10</p>
+                        <h3 id="pm10">--</h3>
+                        <small>µg/m³</small>
+                    </div>
+                    <div class="pollutant">
+                        <p>NO₂</p>
+                        <h3 id="no2">--</h3>
+                        <small>µg/m³</small>
+                    </div>
+                    <div class="pollutant">
+                        <p>O₃</p>
+                        <h3 id="o3">--</h3>
+                        <small>µg/m³</small>
+                    </div>
+                </div>
+            </div>
+
+            <h2 class="section-title">Grafik Data API</h2>
+
+            <div class="chart-grid">
+                <div class="chart-card">
+                    <h3>📈 Grafik Perubahan Suhu</h3>
+                    <p>Data suhu per jam dari Weather API</p>
+                    <canvas id="temperatureChart"></canvas>
+                </div>
+
+                <div class="chart-card">
+                    <h3>🌫️ Grafik Kualitas Udara</h3>
+                    <p>Konsentrasi polutan dari Air Quality API</p>
+                    <canvas id="airChart"></canvas>
+                </div>
+            </div>
+
+            <p class="footer-note">
+                Sumber data: Open-Meteo Weather API dan Air Quality API.
+                Grafik menggunakan data API aktual.
+            </p>
+
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2026 Weather & Air Quality Dashboard | Praktik API JavaScript</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
